@@ -1,6 +1,6 @@
 {
   "name": "@gatekeeper_technology/hardware_scanner_util",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "ScanUtil is a JavaScript/TypeScript library designed to interface with various hardware scanners, normalize scanned data, and provide utility functions for handling different types of driver licenses and ID cards. Ideal for environments with a global Broadcast object and specific requirements for handling scanned data.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
