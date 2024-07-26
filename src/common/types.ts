@@ -21,5 +21,42 @@ export interface ZADriversLicenseInterface {
 }
 
 export interface ScanCallback {
-    (data: any): Promise<void>;
+    (data: string, base64Data?: string): Promise<void>|void;
 }
+
+export interface ZADriversBarcodeData {
+    version: number;
+    blocks: string[];
+  }
+  
+  export interface RSAKeys {
+    [version: number]: {
+      block128: string;
+      block74: string;
+    };
+  }
+
+// types.ts
+export interface ZADecodedData {
+    idNumber: string;
+    idNumberType: string;
+    idCountryOfIssue: string;
+    surname: string;
+    gender: string;
+    initials: string;
+    birthDate: string;
+    driverRestrictions: string;
+    licenseCountryOfIssue: string;
+    licenseIssueNumber: string;
+    licenseNumber: string;
+    licenseValidityStart: string;
+    licenseValidityExpiry: string;
+    professionalDrivingPermitExpiry: string | null;
+    professionalDrivingPermitCodes: string[] | null;
+    vehicleLicenses: Array<{
+      code: string;
+      restriction: string;
+      firstIssueDate: string;
+    }>;
+    image: string; // Base64 encoded image data
+  }

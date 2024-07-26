@@ -46,10 +46,14 @@ export default class ScanUtil {
 
         const manufacturerCallback = async (data: any) => {
             if (this.canScanAgain()) {
-                await callback(data[scanner.data_field]);
+                if (scanner.base64_data) {
+                    const decodedData = this.decodeScanData(data[scanner.data_field]);
+                    await callback(decodedData, data[scanner.data_field]);
+                } else {
+                    await callback(data[scanner.data_field]);
+                }
             }
         };
-
 
         try {
             await this.Broadcast.deregisterAll();
@@ -106,7 +110,7 @@ export default class ScanUtil {
                 licenceNumber: extracted_info[5],
             };
         } else {
-            throw new Error('Barcode not recognised as Learner or Temp. Please contact your supervisor.');
+            throw new Error('Barcode not recognised as Learner. Please contact your supervisor.');
         }
     }
 
@@ -129,7 +133,7 @@ export default class ScanUtil {
                 licenceNumber: extracted_info[5],
             };
         } else {
-            throw new Error('Barcode not recognised as Learner or Temp. Please contact your supervisor.');
+            throw new Error('Barcode not recognised as Temp. Please contact your supervisor.');
         }
     }
 

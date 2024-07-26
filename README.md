@@ -10,7 +10,6 @@
   - [Refreshing Scanner](#refreshing-scanner)
   - [Decoding Driver's License](#decoding-drivers-license)
   - [Extracting Info from Barcode](#extracting-info-from-barcode)
-  - [Validating Filenames](#validating-filenames)
   - [Triggering Scanner](#triggering-scanner)
 - [Configuration](#configuration)
   - [Registered Scanners](#registered-scanners)
@@ -32,13 +31,12 @@ npm install scan-util
 
 ### Initialization
 
-To use `ScanUtil`, you need to initialize it with the required dependencies: `Broadcast`, `Journey`, and `ZADriversLicense`.
+To use `ScanUtil`, you need to initialize it with the required dependencies: `Broadcast`, `journey`, and `ZADriversLicense`.
 
 ```typescript
-import ScanUtil from 'scan-util';
-import { Broadcast, Journey, ZADriversLicense } from './your-dependencies';
+import ScanUtil from '@gatekeeper_technology/hardware_scanner_util';
 
-const scanUtil = new ScanUtil(Broadcast, Journey, ZADriversLicense);
+const scanUtil = new ScanUtil(Broadcast, journey, ZADriversLicense);
 ```
 
 ### Refreshing Scanner
