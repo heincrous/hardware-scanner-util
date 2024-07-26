@@ -46,10 +46,12 @@ export default class ScanUtil {
 
         const manufacturerCallback = async (data: any) => {
             if (this.canScanAgain()) {
-                if (scanner.base64_data) {
+                if (scanner.isBase64Encoded) {
+                    console.log(`The scanner has base64 encoded responses ${JSON.stringify(data)}`);
                     const decodedData = this.decodeScanData(data[scanner.data_field]);
                     await callback(decodedData, data[scanner.data_field]);
                 } else {
+                    console.log(`The scanner DOES NOT have base64 encoded responses ${JSON.stringify(data)}`);
                     await callback(data[scanner.data_field]);
                 }
             }
@@ -203,7 +205,7 @@ export default class ScanUtil {
 
     decodeScanData(barcode: string) {
         const scanner = this.getScannerConfig();
-        return scanner.base64_data ? this.decodeBase64(barcode) : barcode;
+        return scanner.isBase64Encoded ? this.decodeBase64(barcode) : barcode;
     }
 
     decodeBase64(base64_str: string) {
