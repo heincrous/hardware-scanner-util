@@ -26,7 +26,7 @@ export interface ScanCallback {
 
 export interface ZADriversBarcodeData {
     version: number;
-    blocks: string[];
+    blocks: Buffer[];
   }
   
   export interface RSAKeys {
