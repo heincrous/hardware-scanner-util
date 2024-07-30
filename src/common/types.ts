@@ -45,18 +45,18 @@ export interface ZADecodedData {
     gender: string;
     initials: string;
     birthDate: string;
-    driverRestrictions: string;
+    driverRestrictions: string[];
     licenseCountryOfIssue: string;
     licenseIssueNumber: string;
     licenseNumber: string;
     licenseValidityStart: string;
     licenseValidityExpiry: string;
-    professionalDrivingPermitExpiry: string | null;
-    professionalDrivingPermitCodes: string[] | null;
+    professionalDrivingPermitExpiry?: string | null;
+    professionalDrivingPermitCodes?: string[] | null;
     vehicleLicenses: Array<{
       code: string;
-      restriction: string;
-      firstIssueDate: string;
+      restriction?: string;
+      firstIssueDate?: string;
     }>;
-    image: string; // Base64 encoded image data
+    image?: string; // Base64 encoded image data
   }
