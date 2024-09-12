@@ -236,7 +236,7 @@ export default class ScanUtil {
             return registeredScanners[manufacturer];
         } else {
             console.log(`Currently not support for Manufacturer: ${manufacturer} Model: ${this.journey.device.model}`);
-            throw Error(`Currently not support for Manufacturer: ${manufacturer} Model: ${this.journey.device.model}`);
+            return null;
         }
     }
 }
